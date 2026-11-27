@@ -1,0 +1,14 @@
+#encoding UTF-8
+## LSV Flugplatz: Verlauf der letzten 24 Stunden (Archivdatensaetze, ohne Aggregation).
+## Format je Groesse: [[Startzeit (Unix-Sekunden), Wert], ...]
+#set $s = $span(hour_delta=24)
+{
+  "outTemp": $s.outTemp.series(time_series="start").degree_C.round(1).json,
+  "dewpoint": $s.dewpoint.series(time_series="start").degree_C.round(1).json,
+  "windSpeed": $s.windSpeed.series(time_series="start").knot.round(1).json,
+  "windGust": $s.windGust.series(time_series="start").knot.round(1).json,
+  "windDir": $s.windDir.series(time_series="start").round(0).json,
+  "altimeter": $s.altimeter.series(time_series="start").hPa.round(1).json,
+  "barometer": $s.barometer.series(time_series="start").hPa.round(1).json,
+  "cloudbase": $s.cloudbase.series(time_series="start").foot.round(0).json
+}

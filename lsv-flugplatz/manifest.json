@@ -1,0 +1,14 @@
+{
+  "name": "Wetter | Flugplatz Vilsbiburg, EDMP",
+  "short_name": "Wetter EDMP",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#486d97",
+  "background_color": "#486d97",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

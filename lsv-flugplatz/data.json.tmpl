@@ -1,0 +1,41 @@
+#encoding UTF-8
+## LSV Flugplatz: aktuelle Werte. Alle Einheiten werden hier explizit umgerechnet,
+## damit die Seite unabhaengig von den Report-Einstellungen immer kt/hPa/degC/ft bekommt.
+{
+  "config": {
+    "icao": "$Extras.icao",
+    "name": "$Extras.airfield_name",
+    "elevation_ft": $Extras.elevation_ft,
+    "latitude": $Extras.latitude,
+    "longitude": $Extras.longitude,
+    "radio": "$Extras.radio",
+    "runway_heading": $Extras.runway_heading,
+    "runway_1": "$Extras.runway_1",
+    "runway_2": "$Extras.runway_2",
+    "runway_info": "$Extras.runway_info",
+    "stale_minutes": $Extras.stale_minutes,
+    "archive_url": "$Extras.archive_url",
+    "club_url": "$Extras.club_url"
+  },
+  "time": $current.dateTime.raw,
+  "current": {
+    "outTemp": $current.outTemp.degree_C.format(format_string="%.1f", None_string="null", add_label=False, localize=False),
+    "dewpoint": $current.dewpoint.degree_C.format(format_string="%.1f", None_string="null", add_label=False, localize=False),
+    "outHumidity": $current.outHumidity.percent.format(format_string="%.0f", None_string="null", add_label=False, localize=False),
+    "windSpeed": $current.windSpeed.knot.format(format_string="%.1f", None_string="null", add_label=False, localize=False),
+    "windGust": $current.windGust.knot.format(format_string="%.1f", None_string="null", add_label=False, localize=False),
+    "windDir": $current.windDir.degree_compass.format(format_string="%.0f", None_string="null", add_label=False, localize=False),
+    "altimeter": $current.altimeter.hPa.format(format_string="%.1f", None_string="null", add_label=False, localize=False),
+    "barometer": $current.barometer.hPa.format(format_string="%.1f", None_string="null", add_label=False, localize=False),
+    "pressure": $current.pressure.hPa.format(format_string="%.1f", None_string="null", add_label=False, localize=False),
+    "cloudbase": $current.cloudbase.foot.format(format_string="%.0f", None_string="null", add_label=False, localize=False)
+  },
+  "day": {
+    "outTemp_max": $day.outTemp.max.degree_C.format(format_string="%.1f", None_string="null", add_label=False, localize=False),
+    "outTemp_max_time": "$day.outTemp.maxtime.format(format_string="%H:%M", None_string="")",
+    "outTemp_min": $day.outTemp.min.degree_C.format(format_string="%.1f", None_string="null", add_label=False, localize=False),
+    "outTemp_min_time": "$day.outTemp.mintime.format(format_string="%H:%M", None_string="")",
+    "windGust_max": $day.windGust.max.knot.format(format_string="%.0f", None_string="null", add_label=False, localize=False),
+    "windGust_max_time": "$day.windGust.maxtime.format(format_string="%H:%M", None_string="")"
+  }
+}

@@ -1,0 +1,196 @@
+/* LSV Flugplatz – Design angelehnt an lsv-vilsbiburg.de */
+:root {
+  --blau: #486d97;
+  --blau-dunkel: #3a5a7f;
+  --blau-hell: #e8eef5;
+  --text: #1f2933;
+  --text-leise: #66717d;
+  --karte: #ffffff;
+  --linie: #dfe5ec;
+  --gut: #2e8b57;
+  --achtung: #d98e04;
+  --warn: #c0392b;
+  --radius: 4px;
+  --abstand: 14px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6ebf0;
+    --text-leise: #9aa7b4;
+    --karte: #2b3440;
+    --linie: #3d4855;
+    --blau-hell: #34404e;
+  }
+  body { background: #1d242d; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--blau);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+a { color: inherit; }
+
+/* Kopf */
+.kopf { background: var(--blau); color: #fff; padding: env(safe-area-inset-top) 0 0; }
+.kopf-innen {
+  max-width: 1280px; margin: 0 auto; padding: 14px var(--abstand);
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.logo img { height: 52px; width: auto; display: block; }
+.titel { flex: 1 1 auto; min-width: 180px; }
+.titel h1 { margin: 0; font-size: 1.45rem; font-weight: 600; letter-spacing: .01em; }
+.titel-name { font-weight: 400; opacity: .9; }
+.titel-zeile { font-size: .9rem; opacity: .85; }
+.stand { text-align: right; font-size: .95rem; white-space: nowrap; }
+.stand .alter { display: block; font-size: .8rem; opacity: .8; }
+
+.warnung {
+  max-width: 1280px; margin: 0 auto 6px; padding: 10px var(--abstand);
+  background: var(--warn); color: #fff; font-weight: 600; border-radius: var(--radius);
+}
+
+/* Raster */
+.inhalt {
+  max-width: 1280px; margin: 0 auto; padding: 6px var(--abstand) var(--abstand);
+  display: grid; gap: var(--abstand);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.karte {
+  background: var(--karte); border-radius: var(--radius); padding: 14px 16px 16px;
+  grid-column: span 6; min-width: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+.karte h2 {
+  margin: 0 0 10px; font-size: 1.05rem; font-weight: 600; color: var(--blau);
+}
+@media (prefers-color-scheme: dark) { .karte h2 { color: #9fb8d6; } }
+.karte-wind { grid-column: span 7; }
+.karte-temp { grid-column: span 5; }
+.karte-breit { grid-column: span 7; }
+.karte-voll, .karte-breit:last-child { grid-column: span 12; }
+.kacheln {
+  grid-column: span 12;
+  display: grid; gap: var(--abstand);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .karte, .karte-wind, .karte-temp, .karte-breit, .karte-voll { grid-column: span 12; }
+  .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .kopf-innen { gap: 10px; }
+  .logo img { height: 40px; }
+  .titel h1 { font-size: 1.2rem; }
+  .stand { text-align: left; width: 100%; }
+  .stand .alter { display: inline; margin-left: 6px; }
+  .inhalt { gap: 10px; padding: 4px 10px 10px; }
+  .kacheln { gap: 10px; }
+  .karte { padding: 12px; }
+}
+
+/* Werte */
+.gross { font-size: 2.6rem; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; }
+.gross small { font-size: 1.2rem; font-weight: 400; color: var(--text-leise); margin-left: 4px; }
+.unter { font-size: 1.05rem; color: var(--text-leise); margin-top: 2px; }
+.liste { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 12px 0 0; }
+.liste dt { color: var(--text-leise); }
+.liste dd { margin: 0; font-weight: 500; text-align: right; }
+.hinweis {
+  margin-top: 12px; padding: 8px 10px; border-radius: var(--radius);
+  background: #fff4e0; color: #7a4d00; font-size: .9rem;
+}
+@media (prefers-color-scheme: dark) { .hinweis { background: #4a3a1c; color: #ffd890; } }
+
+/* Wind */
+.wind-raster { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 18px; align-items: center; }
+@media (max-width: 620px) { .wind-raster { grid-template-columns: 1fr; } .rose { max-width: 300px; margin: 0 auto; width: 100%; } }
+.rose svg { display: block; width: 100%; height: auto; }
+.bahn-box {
+  margin-top: 12px; padding: 10px 12px; border-radius: var(--radius);
+  background: var(--blau-hell); display: grid; grid-template-columns: auto 1fr 1fr; gap: 2px 14px; align-items: baseline;
+}
+.bahn-box { align-items: center; }
+/* Pistenrichtung wie das Schild am Tower: schwarze Schrift auf gelbem Quadrat */
+.bahn-box .rwy {
+  grid-row: span 2; align-self: center;
+  display: flex; align-items: center; justify-content: center;
+  min-width: 60px; height: 60px; padding: 0 8px; margin-right: 4px;
+  background: #ffd200; color: #000 !important;
+  font-family: "DIN Alternate", "DIN 1451", "Arial Narrow", Arial, sans-serif;
+  font-size: 2rem; font-weight: 700; letter-spacing: .02em; line-height: 1;
+  border-radius: 3px; box-shadow: inset 0 0 0 2px #000, 0 1px 3px rgba(0,0,0,.35);
+}
+.bahn-box .rwy.still { font-size: 1.2rem; }
+.bahn-box .k-titel { font-size: .8rem; color: var(--text-leise); }
+.bahn-box .k-wert { font-size: 1.15rem; font-weight: 600; }
+.bahn-box .k-wert small { font-weight: 400; color: var(--text-leise); font-size: .85rem; }
+.rueckenwind { color: var(--warn); }
+
+/* Kacheln */
+.kachel {
+  background: var(--karte); border-radius: var(--radius); padding: 12px 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); min-width: 0;
+  border-top: 3px solid var(--blau);
+}
+.kachel.achtung { border-top-color: var(--achtung); }
+.kachel.warn { border-top-color: var(--warn); }
+.kachel .k-name { font-size: .85rem; color: var(--text-leise); }
+.kachel .k-wert { font-size: 1.6rem; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kachel .k-wert small { font-size: .9rem; font-weight: 400; color: var(--text-leise); margin-left: 3px; }
+.kachel .k-zusatz { font-size: .85rem; color: var(--text-leise); margin-top: 2px; }
+@media (max-width: 520px) { .kachel .k-wert { font-size: 1.3rem; } .kachel { padding: 10px 12px; } }
+
+/* Diagramme */
+.chart { min-height: 260px; }
+.leer { color: var(--text-leise); padding: 30px 0; text-align: center; }
+
+/* Fuß */
+.fuss { max-width: 1280px; margin: 0 auto; padding: 4px var(--abstand) 28px; color: #fff; font-size: .85rem; }
+.fuss-hinweis { opacity: .9; margin: 6px 0; }
+.fuss-links { opacity: .85; margin: 6px 0; }
+.fuss-links a { margin-right: 14px; }
+@media (prefers-color-scheme: dark) { .fuss { color: var(--text-leise); } }
+
+/* ================================================================ Themen
+   Auswahl über die Klasse am <html>-Element in index.html:
+   (keine)      = weiße Karten
+   thema-hell   = getönte, hellblaue Karten
+   thema-nacht  = dunkelblaue Karten, weiße Schrift
+   thema-glas   = durchscheinende Karten direkt auf dem Vereinsblau      */
+
+/* Getönt: hellblau statt weiß */
+:root.thema-hell { --karte: #e9eff6; --blau-hell: #d6e1ee; --linie: #cbd7e4; }
+:root.thema-hell .karte, :root.thema-hell .kachel { box-shadow: none; }
+
+/* Nacht: dunkelblaue Karten */
+:root.thema-nacht {
+  --text: #f2f6fa; --text-leise: #b6c7da; --karte: #2c4767; --linie: rgba(255,255,255,.14);
+  --blau-hell: #385879; --rose: #1f3854;
+}
+:root.thema-nacht body { background: var(--blau); }
+:root.thema-nacht .karte, :root.thema-nacht .kachel { box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+:root.thema-nacht .karte h2 { color: #d3e3f4; }
+:root.thema-nacht .kachel { border-top-color: #8fb3dc; }
+:root.thema-nacht .hinweis { background: #5a4a22; color: #ffe2a6; }
+
+/* Glas: durchscheinend auf dem Vereinsblau, wie lsv-vilsbiburg.de */
+:root.thema-glas {
+  --text: #ffffff; --text-leise: rgba(255,255,255,.72); --karte: rgba(255,255,255,.09);
+  --linie: rgba(255,255,255,.18); --blau-hell: rgba(255,255,255,.10); --rose: #34587f;
+}
+:root.thema-glas body { background: var(--blau); }
+:root.thema-glas .karte, :root.thema-glas .kachel {
+  box-shadow: none; border: 1px solid rgba(255,255,255,.22);
+}
+:root.thema-glas .karte h2 { color: #fff; }
+:root.thema-glas .kachel { border-top: 3px solid rgba(255,255,255,.75); }
+:root.thema-glas .kachel.achtung { border-top-color: #ffc14d; }
+:root.thema-glas .kachel.warn { border-top-color: #ff7a6b; }
+:root.thema-glas .hinweis { background: rgba(255,193,77,.18); color: #ffe2a6; }

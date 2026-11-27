@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de" class="thema-nacht">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wetter EDMP | Flugplatz Vilsbiburg</title>
+  <meta name="description" content="Aktuelles Wetter am Flugplatz Vilsbiburg (EDMP): Wind, Landebahn, QNH, Dichtehöhe, Wolkenbasis.">
+  <meta name="theme-color" content="#486d97">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Wetter EDMP">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/icon-16.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="stylesheet" href="css/lsv.css">
+</head>
+<body>
+
+<header class="kopf">
+  <div class="kopf-innen">
+    <a class="logo" href="https://lsv-vilsbiburg.de" title="Luftsportverein Vilsbiburg e.V.">
+      <img src="img/lsv-logo.png" alt="Luftsportverein Vilsbiburg e.V."
+           onerror="this.onerror=null;this.src='https://lsv-vilsbiburg.de/wp-content/uploads/Logo_LSV-Vilsbiburg_2019_weiss.png'">
+    </a>
+    <div class="titel">
+      <h1><span id="icao">EDMP</span> <span class="titel-name" id="platzname">Flugplatz Vilsbiburg</span></h1>
+      <div class="titel-zeile" id="funk">Vilsbiburg Radio 118.060</div>
+    </div>
+    <div class="stand" id="stand">Lade Daten …</div>
+  </div>
+</header>
+
+<div class="warnung" id="warnung" hidden></div>
+
+<main class="inhalt">
+
+  <!-- Wind & Landebahn -->
+  <section class="karte karte-wind" aria-labelledby="h-wind">
+    <h2 id="h-wind">Wind &amp; Landebahn</h2>
+    <div class="wind-raster">
+      <div class="rose" id="rose"></div>
+      <div class="wind-werte">
+        <div class="gross" id="wind-gross">–</div>
+        <div class="unter" id="wind-boe"></div>
+        <div class="bahn-box" id="bahn-box"></div>
+        <dl class="liste" id="wind-liste"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Temperatur -->
+  <section class="karte karte-temp" aria-labelledby="h-temp">
+    <h2 id="h-temp">Temperatur</h2>
+    <div class="gross" id="temp-gross">–</div>
+    <div class="unter" id="temp-minmax"></div>
+    <dl class="liste" id="temp-liste"></dl>
+    <div class="hinweis" id="temp-hinweis" hidden></div>
+  </section>
+
+  <!-- Fliegerische Werte -->
+  <section class="kacheln" aria-label="Fliegerische Werte" id="kacheln"></section>
+
+  <!-- Wind & Böen 24 h -->
+  <section class="karte karte-voll" aria-labelledby="h-windverlauf">
+    <h2 id="h-windverlauf">Wind &amp; Böen – letzte 24 Stunden</h2>
+    <div id="chart-wind" class="chart"></div>
+  </section>
+
+  <section class="karte" aria-labelledby="h-tempverlauf">
+    <h2 id="h-tempverlauf">Temperatur &amp; Taupunkt – 24 h</h2>
+    <div id="chart-temp" class="chart"></div>
+  </section>
+
+  <section class="karte" aria-labelledby="h-qnhverlauf">
+    <h2 id="h-qnhverlauf">QNH – 24 h</h2>
+    <div id="chart-qnh" class="chart"></div>
+  </section>
+
+  <section class="karte karte-breit" aria-labelledby="h-basisverlauf">
+    <h2 id="h-basisverlauf">Wolkenbasis (Schätzung) – 24 h, ft MSL</h2>
+    <div id="chart-basis" class="chart"></div>
+  </section>
+
+</main>
+
+<footer class="fuss">
+  <p class="fuss-hinweis">
+    <strong>Keine amtliche Flugwetterinformation.</strong>
+    Messwerte einer vereinseigenen Wetterstation, ohne Gewähr. Dichtehöhe und Wolkenbasis
+    sind Näherungen. Für die Flugvorbereitung gelten die Produkte des DWD.
+  </p>
+  <p class="fuss-links" id="fuss-links"></p>
+</footer>
+
+<noscript><p class="warnung">Diese Seite benötigt JavaScript.</p></noscript>
+
+<script src="js/apexcharts.min.js"></script>
+<script src="js/lsv.js"></script>
+</body>
+</html>
