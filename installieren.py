@@ -15,6 +15,8 @@ Was passiert:
      zurück zur neuen Startseite.
   4. Das Archiv (NeoWX) bekommt das Design der Startseite: archiv/css und archiv/js
      werden in den NeoWX-Skin kopiert und in head.inc bzw. js.inc eingebunden.
+  5. In weewx.conf wird der [[NeowxReport]] auf Design und Deutsch eingestellt
+     (archiv_einstellen.py, mit Sicherung; abschalten mit --ohne-conf).
 Läuft mit Python 3.5 und neuer.
 """
 
@@ -191,6 +193,8 @@ def main():
     ap = argparse.ArgumentParser(description="Installiert den Skin lsv-flugplatz")
     ap.add_argument("--skins", default="/etc/weewx/skins", help="weewx-Skin-Verzeichnis (Standard: /etc/weewx/skins)")
     ap.add_argument("--neowx", default=None, help="NeoWX-Skin für das Archiv (Standard: SKINS/neowx-material)")
+    ap.add_argument("--conf", default="/etc/weewx/weewx.conf", help="weewx.conf (Standard: /etc/weewx/weewx.conf)")
+    ap.add_argument("--ohne-conf", action="store_true", help="weewx.conf nicht anpassen")
     args = ap.parse_args()
 
     hier = os.path.dirname(os.path.abspath(__file__))
@@ -217,10 +221,19 @@ def main():
     neowx_verlinken(neowx)
     neowx_gestalten(neowx, hier)
 
+    if not args.ohne_conf:
+        print("weewx.conf (Archiv: Design und Deutsch) ...")
+        if os.path.isfile(args.conf):
+            sys.path.insert(0, hier)
+            import archiv_einstellen
+            archiv_einstellen.einstellen(args.conf, ausgabe=log)
+        else:
+            log("%s nicht gefunden - übersprungen." % args.conf)
+
     print("\nFertig. Nächste Schritte (siehe ANLEITUNG.md):")
-    print("  1. weewx.conf anpassen bzw. die mitgelieferte weewx.conf übernehmen")
-    print("  2. sudo systemctl restart weewx")
-    print("  3. sudo -u weewx weectl report run   (sofort erzeugen und per FTP hochladen)")
+    print("  1. sudo systemctl restart weewx")
+    print("  2. sudo -u weewx weectl report run   (sofort erzeugen und per FTP hochladen)")
+    print("  3. Seite im Browser mit Strg+F5 neu laden")
 
 
 if __name__ == "__main__":

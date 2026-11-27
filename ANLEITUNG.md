@@ -89,7 +89,14 @@ Das Archiv (NeoWX) nutzt zwei Dateien aus dem Ordner `archiv/` dieses Pakets. De
 * `css/lsv-archiv.css`: Farben, Karten, Kopf- und Fußzeile, Tabellen
 * `js/lsv-archiv.js`: Diagrammfarben (Temperatur rot, Taupunkt grün, Wind blau, Böen orange)
 
-Damit es passt, müssen im `[[NeowxReport]]` der `weewx.conf` `color = lsv` und `mode = dark` gesetzt sein. Die mitgelieferte `weewx.conf` enthält beides.
+Auf breiten Bildschirmen stehen die Werte oben in 4 Spalten, die Diagramme darunter in 2 bzw. 3 Spalten. Die Karte „Windrichtung“ ist doppelt hoch.
+
+Die passenden Einstellungen in der `weewx.conf` setzt der Installer selbst (Skript `archiv_einstellen.py`, ändert nur den `[[NeowxReport]]`, die FTP-Daten bleiben unberührt, vorher wird gesichert):
+
+* Design: `color = lsv`, `mode = dark`, LSV-Logo
+* Deutsch: Himmelsrichtungen (NO, SO …), „–“ statt „N/A“, Datum als `27.11. 08:15` statt `Tue 24 06:22`, hPa statt mbar
+
+Nur anzeigen, was geändert würde: `sudo python3 archiv_einstellen.py --nur-anzeigen`. Ganz auslassen: `sudo python3 installieren.py --ohne-conf`.
 Nach einem Update von NeoWX den Installer einfach noch einmal ausführen. Er lässt sich beliebig oft starten.
 
 Wichtig: NeoWX kopiert CSS und JS nur beim Start von weewx. Nach Änderungen also `sudo systemctl restart weewx` und im Browser **Strg+F5**.

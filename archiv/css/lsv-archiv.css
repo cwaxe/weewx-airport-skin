@@ -121,7 +121,6 @@ body.main-bg .card .h2-responsive {
 body.main-bg .card .font-small {
   font-variant-numeric: tabular-nums;
   font-size: .8rem;
-  white-space: nowrap;
 }
 /* Höchst- und Tiefstwert */
 body.main-bg .card .hi-text { color: #ffb38a !important; }
@@ -209,6 +208,52 @@ footer.page-footer .footer-copyright {
   color: var(--lsv-text-leise) !important;
 }
 
+/* ---------- Aufteilung ----------------------------------------------- */
+/* NeoWX teilt breite Bildschirme 50:50 (Werte links, Diagramme rechts),
+   dadurch bleibt unter den Werten viel Platz frei. Stattdessen: Werte oben
+   über die ganze Breite, Diagramme darunter in einem gleichmäßigen Raster. */
+
+main .d-flex-xxl { display: block !important; }
+
+@media (min-width: 768px) {
+  main .temprow,
+  main .graphrow {
+    display: grid !important;
+    gap: 1rem;
+    width: auto !important;
+    margin: 1rem 0 !important;
+    align-items: stretch;
+  }
+  main .temprow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main .graphrow {
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+    grid-auto-flow: row dense;
+  }
+  main .temprow > [class*="col-"],
+  main .graphrow > [class*="col-"] {
+    flex: none !important;
+    max-width: none !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  main .temprow .card,
+  main .graphrow .card { height: 100%; }
+  /* Windrichtung (Kompass + Windrose) ist doppelt so hoch */
+  main .graphrow > [class*="col-"]:has(#windvecchart) { grid-row: span 2; }
+  main hr.rowdivider { display: block !important; margin: 1.5rem 0 !important; }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  main .graphrow { grid-template-columns: 1fr; }
+  main .graphrow > [class*="col-"]:has(#windvecchart) { grid-row: auto; }
+}
+@media (min-width: 1200px) {
+  main .temprow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1660px) {
+  main .graphrow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* ---------- Kleine Bildschirme --------------------------------------- */
 
 @media (max-width: 991.98px) {
@@ -220,5 +265,4 @@ footer.page-footer .footer-copyright {
   header .navbar-brand img { height: 36px; }
   header .navbar-brand strong { font-size: 1rem; }
   body.main-bg .card-body { padding: .8rem; }
-  body.main-bg .card .font-small { white-space: normal; }
 }
