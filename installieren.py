@@ -63,6 +63,8 @@ def laden(urls):
 
 
 def bilder(ziel_img):
+    if not os.path.isdir(ziel_img):
+        os.makedirs(ziel_img)
     try:
         from PIL import Image
     except ImportError:
