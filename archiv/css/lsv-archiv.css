@@ -254,6 +254,56 @@ main .d-flex-xxl { display: block !important; }
   main .graphrow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+/* ---------- Vollbild für Diagramme (archiv/js/lsv-archiv.js) ---------- */
+
+.lsv-vollbild-knopf {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--lsv-radius);
+  background: transparent;
+  color: var(--lsv-text-leise);
+  cursor: pointer;
+}
+.lsv-vollbild-knopf:hover,
+.lsv-vollbild-knopf:focus-visible { background: rgba(255, 255, 255, .12); color: #fff; outline: none; }
+
+body.main-bg .card.lsv-vollbild {
+  position: fixed !important;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 1050;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  border-radius: 0;
+  border-top: 0 !important;
+  overflow: auto;
+  background-color: var(--lsv-karte) !important;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+body.main-bg .card.lsv-vollbild .card-body { padding: 1rem 1.5rem 1.5rem; }
+body.main-bg .card.lsv-vollbild h5 { font-size: 1.35rem; margin-bottom: 1.6rem; }
+body.main-bg .card.lsv-vollbild .lsv-vollbild-knopf { top: .7rem; right: .7rem; width: 40px; height: 40px; background: rgba(255, 255, 255, .12); color: #fff; }
+@media (orientation: portrait) and (max-width: 600px) {
+  body.main-bg .card.lsv-vollbild h5::after {
+    content: "Tipp: Handy quer halten";
+    display: block;
+    margin-top: .25rem;
+    font-size: .75rem;
+    font-weight: 400;
+    color: var(--lsv-text-leise);
+  }
+}
+body.lsv-vollbild-offen { overflow: hidden; }
+
 /* ---------- Kleine Bildschirme --------------------------------------- */
 
 @media (max-width: 991.98px) {

@@ -87,7 +87,9 @@ Danach weewx neu starten.
 Das Archiv (NeoWX) nutzt zwei Dateien aus dem Ordner `archiv/` dieses Pakets. Der Installer kopiert sie nach `/etc/weewx/skins/neowx-material/` und bindet sie mit je einer Zeile in `head.inc` und `js.inc` ein. Die Zeilen stehen zwischen `## LSV-ARCHIV START` und `## LSV-ARCHIV ENDE`, die Originale liegen als `*.bak-lsv` daneben.
 
 * `css/lsv-archiv.css`: Farben, Karten, Kopf- und Fußzeile, Tabellen
-* `js/lsv-archiv.js`: Diagrammfarben (Temperatur rot, Taupunkt grün, Wind blau, Böen orange)
+* `js/lsv-archiv.js`: Diagrammfarben (Temperatur rot, Taupunkt grün, Wind blau, Böen orange) und Vollbild
+
+**Vollbild:** Jedes Diagramm hat oben rechts einen Knopf ⛶. Ein Klick zeigt das Diagramm bildschirmfüllend, zurück geht es mit dem Knopf, mit Esc oder am Handy mit der Zurück-Taste. Android dreht dabei ins Querformat, auf dem iPhone erscheint der Hinweis „Handy quer halten“.
 
 Auf breiten Bildschirmen stehen die Werte oben in 4 Spalten, die Diagramme darunter in 2 bzw. 3 Spalten. Die Karte „Windrichtung“ ist doppelt hoch.
 
