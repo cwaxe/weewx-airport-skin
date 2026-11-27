@@ -9,12 +9,12 @@ Eine übersichtliche Startseite mit den Werten für den Flugbetrieb:
 * **Weiteres:** Die Seite aktualisiert sich jede Minute selbst und warnt rot, wenn die Daten veraltet sind. Sie ist im Design „Nachtblau“ gehalten und lässt sich als App auf das Handy legen.
 
 Die bisherige NeoWX-Seite bleibt als **ausführliche Statistik unter `/archiv/`** erhalten (Gestern, Woche, Monat, Jahr, Archiv) und ist unten auf der Startseite verlinkt.
-In den Archivseiten führen „Aktuell“ und das Logo zurück zur neuen Startseite. Das richtet der Installer ein.
+In den Archivseiten führen „Aktuell“ und das Logo zurück zur neuen Startseite. Das Archiv bekommt außerdem das Design der Startseite: Nachtblau, LSV-Logo, gleiche Karten und Diagrammfarben. Beides richtet der Installer ein.
 
 ## Installation auf dem Raspberry
 
 1. Entpacke das ZIP auf dem Raspberry, z. B. nach `/etc/weewx/lsv-anpassung/`, und wechsle in den Ordner `lsv-flugplatz-skin`.
-2. Installiere den Skin. Der Installer stellt dabei auch die Rücklinks im NeoWX-Archiv ein:
+2. Installiere den Skin. Der Installer stellt dabei auch die Rücklinks und das Design im NeoWX-Archiv ein:
    ```bash
    sudo python3 installieren.py
    ```
@@ -33,7 +33,7 @@ In den Archivseiten führen „Aktuell“ und das Logo zurück zur neuen Startse
    * `[[SeasonsReport]]` abgeschaltet (wurde nie hochgeladen)
    * NeoWX-Statistik nur alle 10 Minuten neu (`report_timing`), das entlastet Raspberry und FTP
    * Neuer Report `[[LSVFlugplatz]]` → `/var/www/html/weewx/lsv`
-   * `[[NeowxReport]]` → `/var/www/html/weewx/lsv/archiv`, Einheit Fuß als „ft MSL“
+   * `[[NeowxReport]]` → `/var/www/html/weewx/lsv/archiv`, Einheit Fuß als „ft MSL“, Design `color = lsv` und `mode = dark`, LSV-Logo, Fußzeile mit Vereinsname und Links
    * `[[FTP]]` lädt jetzt `/var/www/html/weewx/lsv` hoch, also neue Seite plus Archiv
 4. Starte neu, erzeuge die Seite und lade sie hoch:
    ```bash
@@ -81,6 +81,25 @@ Alles Flugplatzspezifische steht oben in `/etc/weewx/skins/lsv-flugplatz/skin.co
 Das Aussehen steht in `/etc/weewx/skins/lsv-flugplatz/index.html` in der ersten Zeile: `<html lang="de" class="thema-nacht">`.
 Möglich sind `thema-nacht` (dunkelblaue Karten), `thema-hell` (getönte, helle Karten) und `thema-glas` (durchscheinend). Ohne Angabe sind die Karten weiß.
 Danach weewx neu starten.
+
+## Design des Archivs
+
+Das Archiv (NeoWX) nutzt zwei Dateien aus dem Ordner `archiv/` dieses Pakets. Der Installer kopiert sie nach `/etc/weewx/skins/neowx-material/` und bindet sie mit je einer Zeile in `head.inc` und `js.inc` ein. Die Zeilen stehen zwischen `## LSV-ARCHIV START` und `## LSV-ARCHIV ENDE`, die Originale liegen als `*.bak-lsv` daneben.
+
+* `css/lsv-archiv.css`: Farben, Karten, Kopf- und Fußzeile, Tabellen
+* `js/lsv-archiv.js`: Diagrammfarben (Temperatur rot, Taupunkt grün, Wind blau, Böen orange)
+
+Damit es passt, müssen im `[[NeowxReport]]` der `weewx.conf` `color = lsv` und `mode = dark` gesetzt sein. Die mitgelieferte `weewx.conf` enthält beides.
+Nach einem Update von NeoWX den Installer einfach noch einmal ausführen. Er lässt sich beliebig oft starten.
+
+Wichtig: NeoWX kopiert CSS und JS nur beim Start von weewx. Nach Änderungen also `sudo systemctl restart weewx` und im Browser **Strg+F5**.
+
+Zurück zum alten Aussehen:
+```bash
+cd /etc/weewx/skins/neowx-material
+sudo cp head.inc.bak-lsv head.inc && sudo cp js.inc.bak-lsv js.inc
+```
+und in der `weewx.conf` beim `[[NeowxReport]]` die Zeilen `color = lsv` und `mode = dark` entfernen.
 
 ## Hinweise
 

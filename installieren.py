@@ -13,6 +13,8 @@ Was passiert:
      das Logo für die Kopfzeile und die App-Symbole (benötigt Pillow).
   3. Im NeoWX-Skin (Archiv/Statistik) führen "Aktuell" und das Logo danach
      zurück zur neuen Startseite.
+  4. Das Archiv (NeoWX) bekommt das Design der Startseite: archiv/css und archiv/js
+     werden in den NeoWX-Skin kopiert und in head.inc bzw. js.inc eingebunden.
 Läuft mit Python 3.5 und neuer.
 """
 
@@ -138,6 +140,51 @@ def neowx_verlinken(neowx):
     log("NeoWX-Archiv: 'Aktuell' und Logo führen jetzt zur neuen Startseite.")
 
 
+ARCHIV_START = "## LSV-ARCHIV START"
+ARCHIV_ENDE = "## LSV-ARCHIV ENDE"
+
+
+def einfuegen(pfad, zeile, nach=None):
+    """Fügt zeile (zwischen den Markern) in eine NeoWX-Vorlage ein.
+
+    nach: Text, hinter dessen Zeile eingefügt wird; None = ans Ende.
+    Vorherige Einfügungen werden ersetzt, das Original einmalig gesichert.
+    """
+    import re
+    with open(pfad, encoding="utf-8") as f:
+        text = f.read()
+    if not os.path.isfile(pfad + ".bak-lsv"):
+        shutil.copy2(pfad, pfad + ".bak-lsv")
+    text = re.sub(r"\n?" + re.escape(ARCHIV_START) + r".*?" + re.escape(ARCHIV_ENDE) + r"\n?", "\n", text, flags=re.S)
+    block = "%s\n%s\n%s\n" % (ARCHIV_START, zeile, ARCHIV_ENDE)
+    pos = text.find(nach) if nach else -1
+    if pos >= 0:
+        ende = text.find("\n", pos)
+        ende = len(text) if ende < 0 else ende + 1
+        text = text[:ende] + block + text[ende:]
+    else:
+        text = text.rstrip("\n") + "\n" + block
+    with open(pfad, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def neowx_gestalten(neowx, hier):
+    """Archiv im Design der Startseite: eigenes CSS und Diagrammfarben."""
+    quelle = os.path.join(hier, "archiv")
+    head = os.path.join(neowx, "head.inc")
+    jsinc = os.path.join(neowx, "js.inc")
+    if not (os.path.isfile(head) and os.path.isfile(jsinc)):
+        log("NeoWX-Vorlagen nicht gefunden (%s) - Archiv-Design übersprungen." % neowx)
+        return
+    if not os.path.isdir(quelle):
+        log("Ordner archiv fehlt neben diesem Skript - Archiv-Design übersprungen.")
+        return
+    kopiere_baum(quelle, neowx)
+    einfuegen(head, '<link rel="stylesheet" href="css/lsv-archiv.css">', nach="css/style.min.css")
+    einfuegen(jsinc, '<script type="text/javascript" src="js/lsv-archiv.js"></script>')
+    log("NeoWX-Archiv: Design 'Nachtblau' eingebunden (css/lsv-archiv.css, js/lsv-archiv.js).")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Installiert den Skin lsv-flugplatz")
     ap.add_argument("--skins", default="/etc/weewx/skins", help="weewx-Skin-Verzeichnis (Standard: /etc/weewx/skins)")
@@ -164,7 +211,9 @@ def main():
     bilder(os.path.join(ziel, "img"))
 
     print("Archiv (NeoWX) ...")
-    neowx_verlinken(args.neowx or os.path.join(args.skins, "neowx-material"))
+    neowx = args.neowx or os.path.join(args.skins, "neowx-material")
+    neowx_verlinken(neowx)
+    neowx_gestalten(neowx, hier)
 
     print("\nFertig. Nächste Schritte (siehe ANLEITUNG.md):")
     print("  1. weewx.conf anpassen bzw. die mitgelieferte weewx.conf übernehmen")

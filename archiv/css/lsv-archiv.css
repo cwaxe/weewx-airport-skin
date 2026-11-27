@@ -1,0 +1,224 @@
+/* LSV Flugplatz – Design für das NeoWX-Archiv (/archiv/)
+ *
+ * Passt die Statistikseiten von NeoWX Material an die Startseite an
+ * (Design "Nachtblau"). Wird vom Installer nach skins/neowx-material/css/
+ * kopiert und in head.inc nach style.min.css eingebunden.
+ *
+ * Setzt in weewx.conf beim NeowxReport voraus:
+ *   color = lsv      (Klassen .lsv, .lsv-text, .btn-lsv statt indigo)
+ *   mode  = dark     (dunkle Diagramme)
+ */
+
+:root {
+  --lsv-blau: #486d97;
+  --lsv-blau-dunkel: #3a5a7f;
+  --lsv-karte: #2c4767;
+  --lsv-karte-hell: #385879;
+  --lsv-text: #f2f6fa;
+  --lsv-text-leise: #b6c7da;
+  --lsv-ueberschrift: #d3e3f4;
+  --lsv-akzent: #8fb3dc;
+  --lsv-linie: rgba(255, 255, 255, .14);
+  --lsv-radius: 4px;
+}
+
+/* ---------- Grundlayout ---------------------------------------------- */
+
+body.main-bg,
+body.dark-theme.main-bg,
+body.auto-theme.main-bg,
+body.light-theme.main-bg {
+  background: var(--lsv-blau) !important;
+  color: var(--lsv-text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+body.main-bg h1, body.main-bg h2, body.main-bg h3,
+body.main-bg h4, body.main-bg h5, body.main-bg h6 {
+  font-family: inherit;
+}
+body.main-bg a { color: var(--lsv-ueberschrift); }
+body.main-bg a:hover { color: #fff; }
+
+main > .container-fluid,
+main > .container {
+  max-width: 1680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+hr, hr.rowdivider { border-top-color: var(--lsv-linie) !important; }
+
+/* Farbklassen statt indigo (color = lsv) */
+.lsv { background-color: var(--lsv-blau) !important; }
+.lsv-text,
+body.main-bg .lsv-text { color: var(--lsv-ueberschrift) !important; }
+body.main-bg .text-dark { color: var(--lsv-text) !important; }
+body.main-bg .text-muted { color: var(--lsv-text-leise) !important; font-weight: 400; }
+
+/* ---------- Kopfzeile ------------------------------------------------ */
+
+header .navbar {
+  background-color: var(--lsv-blau) !important;
+  box-shadow: none;
+  border-bottom: 1px solid var(--lsv-linie);
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+}
+header .navbar-brand img {
+  width: auto !important;
+  height: 44px;
+  margin-right: .75rem;
+}
+header .navbar-brand strong { font-weight: 600; font-size: 1.15rem; letter-spacing: .01em; }
+header .navbar-brand .font-small { opacity: .85; }
+
+header .navbar .nav-link {
+  color: rgba(255, 255, 255, .85) !important;
+  border-radius: var(--lsv-radius);
+  padding: .4rem .8rem !important;
+  transition: background-color .15s;
+}
+header .navbar .nav-link:hover { background: rgba(255, 255, 255, .10); color: #fff !important; }
+header .navbar .nav-item.active .nav-link {
+  background: rgba(255, 255, 255, .18);
+  color: #fff !important;
+  font-weight: 600;
+}
+header .navbar .navbar-toggler { border-color: var(--lsv-linie); }
+
+/* ---------- Karten --------------------------------------------------- */
+
+body.main-bg .card {
+  background-color: var(--lsv-karte) !important;
+  color: var(--lsv-text) !important;
+  border: 0;
+  border-radius: var(--lsv-radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+body.main-bg .card-body { padding: 1rem 1.1rem 1.1rem; }
+
+/* Überschrift der Karte: links, mit Akzentlinie wie die Kacheln der Startseite */
+body.main-bg .card .h5-responsive.lsv-text,
+body.main-bg .card h3.lsv-text,
+body.main-bg .card h5.lsv-text {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+body.main-bg .temprow .card,
+body.main-bg .row > [class*="col-"] > .card {
+  border-top: 3px solid var(--lsv-akzent);
+}
+
+/* Großer Messwert */
+body.main-bg .card .h2-responsive {
+  font-weight: 600;
+  color: #fff !important;
+  font-variant-numeric: tabular-nums;
+}
+body.main-bg .card .font-small {
+  font-variant-numeric: tabular-nums;
+  font-size: .8rem;
+  white-space: nowrap;
+}
+/* Höchst- und Tiefstwert */
+body.main-bg .card .hi-text { color: #ffb38a !important; }
+body.main-bg .card .lo-text { color: #8db6e6 !important; }
+
+/* Wettersymbole */
+body.main-bg .wi { color: var(--lsv-akzent); }
+
+/* ---------- Tabellen (Almanach, Archiv) ------------------------------ */
+
+body.main-bg .table {
+  color: var(--lsv-text) !important;
+  margin-bottom: 0;
+}
+body.main-bg .table th,
+body.main-bg .table td { border-top-color: var(--lsv-linie); }
+body.main-bg .table-striped tbody tr:nth-of-type(odd) { background-color: rgba(255, 255, 255, .05); }
+
+/* ---------- Schaltflächen (Archiv: Monate, Jahre, NOAA) -------------- */
+
+body.main-bg .btn-lsv,
+body.main-bg .btn-primary {
+  background-color: var(--lsv-karte-hell) !important;
+  color: #fff !important;
+  border: 1px solid var(--lsv-linie);
+  box-shadow: none;
+  border-radius: var(--lsv-radius);
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+body.main-bg .btn-primary {
+  background-color: transparent !important;
+  color: var(--lsv-ueberschrift) !important;
+}
+body.main-bg .btn-lsv:hover,
+body.main-bg .btn-primary:hover { background-color: #4a6d94 !important; }
+
+/* Auswahlmenüs, Tooltips */
+body.main-bg .dropdown-menu,
+body.main-bg .dropdown-menu a {
+  background-color: var(--lsv-karte) !important;
+  color: var(--lsv-text) !important;
+}
+.tooltip-inner { background: #1f3854; }
+
+/* ---------- Diagramme (ApexCharts) ----------------------------------- */
+
+body.main-bg .apexcharts-canvas,
+body.main-bg .apexcharts-svg { background: transparent !important; }
+body.main-bg .apexcharts-text,
+body.main-bg .apexcharts-legend-text { fill: var(--lsv-text-leise) !important; color: var(--lsv-text-leise) !important; }
+body.main-bg .apexcharts-gridline,
+body.main-bg .apexcharts-xaxis-tick { stroke: var(--lsv-linie); }
+body.main-bg .apexcharts-menu {
+  background: var(--lsv-karte) !important;
+  border-color: var(--lsv-linie) !important;
+  color: var(--lsv-text);
+}
+body.main-bg .apexcharts-menu-item:hover { background: var(--lsv-karte-hell) !important; }
+body.main-bg .apexcharts-toolbar svg { fill: var(--lsv-text-leise) !important; }
+body.main-bg .apexcharts-tooltip.apexcharts-theme-dark,
+body.main-bg .apexcharts-xaxistooltip {
+  background: #1f3854 !important;
+  border-color: var(--lsv-linie) !important;
+  color: var(--lsv-text) !important;
+}
+body.main-bg .apexcharts-tooltip-title {
+  background: rgba(0, 0, 0, .2) !important;
+  border-bottom-color: var(--lsv-linie) !important;
+}
+
+/* ---------- Fußzeile ------------------------------------------------- */
+
+footer.page-footer {
+  background-color: var(--lsv-blau-dunkel) !important;
+  color: var(--lsv-text-leise);
+  margin-top: 1rem;
+}
+footer.page-footer h5 { color: #fff; font-size: .95rem; font-weight: 600; letter-spacing: .05em; }
+footer.page-footer a { color: var(--lsv-ueberschrift) !important; }
+footer.page-footer hr { border-color: var(--lsv-linie); }
+footer.page-footer .footer-copyright {
+  background-color: rgba(0, 0, 0, .18) !important;
+  color: var(--lsv-text-leise) !important;
+}
+
+/* ---------- Kleine Bildschirme --------------------------------------- */
+
+@media (max-width: 991.98px) {
+  header .navbar-collapse { margin-left: 0 !important; margin-top: .5rem; }
+  header .navbar .nav-item { margin-right: 0 !important; }
+}
+@media (max-width: 575.98px) {
+  header .navbar-brand { max-width: calc(100% - 60px); white-space: normal; }
+  header .navbar-brand img { height: 36px; }
+  header .navbar-brand strong { font-size: 1rem; }
+  body.main-bg .card-body { padding: .8rem; }
+  body.main-bg .card .font-small { white-space: normal; }
+}
